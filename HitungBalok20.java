@@ -21,7 +21,9 @@ public class HitungBalok20 {
         lp = 2 * ((p * l) + (p * t) + (l * t));
         vol = p * l * t;
         System.out.println("Balok 3 (5, 2, 3): LP = " + lp + ", Volume = " + vol);
+        input.close();
     }
+        
     //     System.out.print("Masukkan panjang : ");
     //     p = input.nextInt();
     //     System.out.print("Masukkkan lebar : ");
@@ -56,22 +58,23 @@ public class HitungBalok20 {
 //     System.out.println("Balok 3 (5, 2, 3): LP = " + hitungLuasPermukaanBalok(5, 2, 3)
 //         + ", Volume = " + hitungVolume(3, 5, 2));
 // }
-//         // // Scanner input = new Scanner(System.in);
-//         // // int p, l, t, L, vol;
-//         // // System.out.print("Masukkan panjang: ");
-//         // // p = input.nextInt();
-//         // // System.out.print("Masukkan lebar: ");
-//         // // l = input.nextInt();
-//         // // System.out.print("Masukkan tinggi: ");
-//         // // t = input.nextInt();
-//         // // L = hitungLuas(p, l);
-//         // // System.out.println("Luas Persegi Panjang adalah " + L);
-//         // // vol = hitungVolume(t, p, l);
-//         // // System.out.println("Volume Balok adalah " + vol);
-//         // input.close();
-//         // // System.out.println("\nContoh argumen tertukar");
-//         // // System.out.println("selisih(8, 2) = " + selisih(8, 2));
-//         // // System.out.println("selisih(2, 8) = " + selisih(2, 8));
-//         // input.close();
-     }
+        // Scanner input = new Scanner(System.in);
+        // int p, l, t, L, vol;
+        // System.out.print("Masukkan panjang: ");
+        // p = input.nextInt();
+        // System.out.print("Masukkan lebar: ");
+        // l = input.nextInt();
+        // System.out.print("Masukkan tinggi: ");
+        // t = input.nextInt();
+        // L = hitungLuas(p, l);
+        // System.out.println("Luas Persegi Panjang adalah " + L);
+        // vol = hitungVolume(t, p, l);
+        // System.out.println("Volume Balok adalah " + vol);
+        // input.close();
+        // // System.out.println("\nContoh argumen tertukar");
+        // // System.out.println("selisih(8, 2) = " + selisih(8, 2));
+        // // System.out.println("selisih(2, 8) = " + selisih(2, 8));
+        //input.close();
+    }
+
 

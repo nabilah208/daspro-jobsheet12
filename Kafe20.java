@@ -88,6 +88,7 @@ public static int hitungTotalHarga20(int pilihanMenu, int banyakItem) {
         System.out.println("\nTotal harga : Rp" + totalSemua);
         System.out.println("Diskon      : Rp" + diskon);
         System.out.println("Total bayar : Rp" + (totalSemua - diskon));
+        sc.close();
     }
 }
         
