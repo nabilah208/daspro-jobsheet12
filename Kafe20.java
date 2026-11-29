@@ -47,29 +47,49 @@ public static int hitungTotalHarga20(int pilihanMenu, int banyakItem) {
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
         return hargaTotal;
     }
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int persen = 0;
+        if (kodePromo.equals("DISKON50")) {
+            persen = 50;
+        } else if (kodePromo.equals("DISKON30")) {
+            persen = 30;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+        if (isMember) {
+            persen += 10;
+        }
+        return total * persen / 100;
+    }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Menu("Andi", true);
+        boolean isMember = true;        
+        Menu("Andi", isMember);         
         int totalSemua = 0;
         while (true) {
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan (1-6): ");
-        int pilihanMenu = sc.nextInt();
-        if (pilihanMenu < 1 || pilihanMenu > 6) {
-            System.out.println("Menu tidak tersedia");
-        } else {
-            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-            int banyakItem = sc.nextInt();
-            totalSemua += hitungTotalHarga20(pilihanMenu, banyakItem);
+            System.out.print("\nMasukkan nomor menu yang ingin Anda pesan (1-6): ");
+            int pilihanMenu = sc.nextInt();
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+            } else {
+                System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+                int banyakItem = sc.nextInt();
+                totalSemua += hitungTotalHarga20(pilihanMenu, banyakItem);
+            }
+            System.out.print("Pesan menu lain? (y/n): ");
+            String jawab = sc.next();
+            if (jawab.equalsIgnoreCase("y") == false) {
+                break;
+            }
         }
-        System.out.print("Pesan menu lain? (y/n): ");
-        String jawab = sc.next();
-        if (jawab.equalsIgnoreCase("y") == false) {
-        break;
-}
-        }
-        System.out.println("Total harga untuk pesanan anda: Rp" + totalSemua);
+        System.out.print("Masukkan kode promo: ");
+        String kode = sc.next();
+        int diskon = hitungDiskon(totalSemua, kode, isMember);
+        System.out.println("\nTotal harga : Rp" + totalSemua);
+        System.out.println("Diskon      : Rp" + diskon);
+        System.out.println("Total bayar : Rp" + (totalSemua - diskon));
     }
-        }
+}
         
     
 
