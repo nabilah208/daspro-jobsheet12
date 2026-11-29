@@ -2,9 +2,11 @@ public class LacakFungsi {
     static int kali2(int x) {
         return x * 2;
     }
+
     static int tambah(int a, int b) {
         return a + b;
     }
+
     static void cetak(int n) {
         for (int i = n; i > 0; i -= 2) {
             System.out.print(i + " ");
