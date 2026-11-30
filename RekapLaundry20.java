@@ -2,9 +2,37 @@ import java.util.Scanner;
 
 public class RekapLaundry20 {
     static Scanner sc = new Scanner(System.in);
-    static String[] layanan = {"Cuci kering", "Cuci Setrika", "Setrika saja", "Express"};
-    static int[] harga = {6000, 8000, 5000, 12000};
-    static String[] hari = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
+    static String[] layanan;
+    static int[] harga;
+    static String[] hari;
+    static int jumlahLayanan;
+    static int jumlahHari;
+
+    static void inputLayananDanHari(){
+        System.out.print("Masukkan jumlahh layanan: ");
+        jumlahLayanan = sc.nextInt();
+        System.out.print("Masukkan jumlah hari: ");
+        jumlahHari = sc.nextInt();
+        sc.nextLine();
+
+        layanan = new String[jumlahLayanan];
+        harga = new int[jumlahLayanan];
+        hari = new String[jumlahHari];
+
+        for (int i = 0; i < jumlahLayanan; i++) {
+            System.out.print("Nama layanan ke-" + (i + 1) + ": ");
+            layanan[i] = sc.nextLine();
+            System.out.print("Harga per kg " + layanan[i] + ": Rp");
+            harga[i] = sc.nextInt();
+            sc.nextLine();
+        }
+        
+        for (int j = 0; j < jumlahHari; j++) {
+            hari[j] = "Hari ke-" + (j + 1);
+        }
+        System.out.println();
+    }
+
 
     static int[][] inputData() {
         int[][] data = new int[layanan.length][hari.length];
@@ -25,12 +53,12 @@ public class RekapLaundry20 {
 
     static void tampilData(int[][] data){
         System.out.println("\n =============== REKAP BERAT CUCIAN (kg) ================");
-        String header = kolom("Layanan",15) + kolom("Harga/kg",10);
-        for (String namaHari : hari) header += kolom(namaHari,8);
+        String header = kolom("Layanan",20) + kolom("Harga/kg",10);
+        for (String namaHari : hari) header += kolom(namaHari,11);
         System.out.println(header);
         for (int i = 0; i < layanan.length; i++) {
-            String baris = kolom(layanan[i], 15) + kolom("Rp" + harga[i], 10);
-            for(int berat : data[i]) baris += kolom("" + berat, 8);
+            String baris = kolom(layanan[i], 20) + kolom("Rp" + harga[i], 10);
+            for(int berat : data[i]) baris += kolom("" + berat, 11);
             System.out.println(baris);   
         } 
     }
@@ -79,9 +107,10 @@ public class RekapLaundry20 {
             totalPendapatan += pendapatan;
             System.out.println(layanan[i] + ": Rp" + pendapatan);            
         }
-        System.out.println("Total pendapatan selama 6 hari: Rp" + totalPendapatan);
+        System.out.println("Total pendapatan selama " + jumlahHari + " hari: Rp" + totalPendapatan);
     }
     public static void main(String[] args) {
+        inputLayananDanHari();
         int[][] data = inputData();
         tampilData(data);
 
@@ -94,4 +123,4 @@ public class RekapLaundry20 {
         System.out.println("Hari tersibuk: " + hari[idxHari]);
         hitungPendapatan(data);
 }
-}
+} 
